@@ -104,29 +104,98 @@
 
 <main>
   <h1>Política de Privacidade</h1>
-  <p class="vigencia">Atualizada em 16 de outubro de 2026 · versão de teste 0.1</p>
+  <p class="vigencia">Atualizada em 26 de novembro de 2026 · versão 0.2</p>
 
   <div class="resumo">
-    <p><strong>Em resumo:</strong> o Cauto confere as mensagens de texto <strong>no seu próprio celular</strong>. Nesta versão, nenhum dado é enviado para fora do aparelho: não temos servidor recebendo suas mensagens, não usamos anúncios e não usamos ferramentas de análise ou rastreamento.</p>
+    <p><strong>Em resumo:</strong> o Cauto confere no seu celular as mensagens de texto que chegam. As que têm algum sinal de risco são enviadas ao servidor do Cauto <strong>depois de limpas</strong>: sem quem mandou, sem números de telefone, CPF, cartão, códigos e e-mails. Lá, uma inteligência artificial em servidores nos Estados Unidos ajuda a avaliar a mensagem, e os links são conferidos em listas de sites perigosos. <strong>O texto da mensagem não fica guardado.</strong> Códigos de verificação nunca saem do celular. Não usamos anúncios nem ferramentas de rastreamento.</p>
   </div>
 
   <h2>1. Quem somos</h2>
-  <p>O Cauto é um aplicativo para Android que avisa quando uma mensagem de texto (SMS ou RCS) parece golpe. Ele é desenvolvido por <strong>Wanderson da Silva Rocha</strong>, pessoa física, no Brasil. Para qualquer dúvida sobre privacidade, escreva para <a href="mailto:cautoapp@gmail.com">cautoapp@gmail.com</a>.</p>
+  <p>O Cauto é um aplicativo para Android que avisa quando uma mensagem de texto (SMS ou RCS) parece golpe. Ele é desenvolvido por <strong>Wanderson da Silva Rocha</strong>, pessoa física, no Brasil, que é o responsável pelos dados tratados pelo Cauto (controlador, na Lei Geral de Proteção de Dados). Para qualquer dúvida sobre privacidade, escreva para <a href="mailto:cautoapp@gmail.com">cautoapp@gmail.com</a>.</p>
 
-  <h2>2. O que o Cauto acessa</h2>
+  <h2>2. O que o Cauto acessa no celular</h2>
   <p>Para funcionar, o Cauto pede o <strong>acesso às notificações</strong>, que você liga nas configurações do Android. Com ele, o Cauto lê o aviso de cada mensagem nova do seu app de mensagens de texto:</p>
   <ul>
     <li>o <strong>remetente</strong>, como aparece no aviso (nome do contato ou número);</li>
     <li>o <strong>texto</strong> da mensagem.</li>
   </ul>
+  <p>O Cauto não tem acesso à sua lista de contatos; o nome só aparece porque vem no próprio aviso da mensagem.</p>
   <p>O Android dá a esse tipo de app acesso aos avisos de todos os apps. O Cauto, porém, só analisa os avisos do app de mensagens de texto. Para saber qual é esse app, ele pergunta ao Android qual é o seu app de mensagens de texto padrão. Os avisos de outros apps (WhatsApp, e-mail, redes sociais e outros) são ignorados e não são guardados.</p>
   <p>Quando a mensagem tem código de verificação, o próprio Android esconde o conteúdo do aviso, e o Cauto não consegue ler nem o texto nem o remetente.</p>
   <p>O Cauto <strong>não</strong> tem permissão para ler, enviar ou apagar SMS, não acessa seus contatos, sua localização, suas fotos nem seus arquivos.</p>
 
   <h2>3. Como as mensagens são conferidas</h2>
-  <p>A análise é feita por regras dentro do próprio app, no seu celular, em poucos milissegundos. O Cauto nunca abre os links das mensagens. Mensagens normais são conferidas e descartadas na hora, sem deixar registro de conteúdo.</p>
+  <p>Toda mensagem é conferida primeiro por regras dentro do próprio app, no seu celular, em poucos milissegundos. O celular nunca abre os links das mensagens. Mensagens normais são conferidas e descartadas na hora, sem deixar registro de conteúdo.</p>
+  <p>Quando a mensagem tem algum sinal de risco (um link de um site que o Cauto não reconhece, um pedido de dinheiro ou de dados, um pedido com pressa), o Cauto envia ao servidor dele uma versão limpa da mensagem, como explicado na seção 4. <strong>Não saem do celular:</strong></p>
+  <ul>
+    <li>mensagens com código de verificação;</li>
+    <li>mensagens que as regras do celular já classificam como "Perigoso": o alerta sai na hora, só com as regras;</li>
+    <li>a mensagem de um contato salvo que pede dinheiro, sem link, sem dizer que trocou de número e sem pedir senha ou código.</li>
+  </ul>
+  <p>Só há envio se você aceitou a "Conferência com inteligência artificial". Se você desligar essa conferência, o Cauto para de conferir as mensagens e nada mais é enviado.</p>
 
-  <h2>4. O que fica guardado no seu celular</h2>
+  <h2>4. O que vai para o servidor do Cauto</h2>
+  <p>O servidor do Cauto fica na Amazon Web Services (AWS), em São Paulo.</p>
+  <p><strong>Mensagens com sinal de risco.</strong> Antes de enviar, o Cauto apaga do texto os números de telefone, CPF, números de cartão, códigos e e-mails. Quem mandou a mensagem não é enviado. Dos links, vai só o endereço sem a parte depois do "?" (onde costumam ficar dados pessoais). Junto vão o nível que as regras do celular deram, os sinais que elas acharam, se a mensagem cita um banco, a versão do app e o tipo de remetente (número, código curto ou nome), nunca o nome ou o número dele.</p>
+  <p>No servidor:</p>
+  <ul>
+    <li>uma inteligência artificial (modelo aberto gpt-oss, no serviço da Groq, em servidores nos Estados Unidos) lê o texto limpo e ajuda a avaliar a mensagem. Ela só pode deixar o alerta mais forte, nunca mais fraco;</li>
+    <li>os links são conferidos sem serem abertos pelo seu celular: o endereço limpo é consultado na lista de sites perigosos do Google (Web Risk); só o nome do site é consultado na SSLMate (data do primeiro certificado) e, para sites ".br", no Registro.br (data de registro);</li>
+    <li>se o link for encurtado, o próprio servidor descobre para onde ele leva. Quem fez o link vê a visita do servidor do Cauto, nunca a do seu celular.</li>
+  </ul>
+  <p><strong>O texto da mensagem não fica guardado</strong>, nem no servidor do Cauto nem na Groq. A resposta volta para o seu celular e o texto é descartado.</p>
+  <p><strong>Para a assinatura e a segurança do serviço</strong>, o servidor usa:</p>
+  <ul>
+    <li>um número sorteado pelo app quando ele é instalado (não é o número do seu celular nem nada que identifique você). O servidor guarda só uma versão embaralhada dele (código HMAC);</li>
+    <li>o comprovante da assinatura que a Google Play entrega ao app. O servidor guarda só uma versão embaralhada dele (SHA-256), para saber se a assinatura está ativa e em qual celular ela está em uso;</li>
+    <li>a confirmação do Google de que o app veio da Play e roda num Android original (Play Integrity).</li>
+  </ul>
+
+  <h2>5. O que fica guardado no servidor e por quanto tempo</h2>
+  <div class="cartao">
+    <h3>Assinatura</h3>
+    <p>O comprovante embaralhado, a data de vencimento, o celular em uso e as trocas de celular. Serve para saber se a assinatura vale e em qual celular.</p>
+    <p class="prazo">Até 65 dias depois de a assinatura vencer.</p>
+  </div>
+  <div class="cartao">
+    <h3>Contadores de uso</h3>
+    <p>O número embaralhado da instalação e a quantidade de conferências por dia e por mês. Serve para os limites de uso justo.</p>
+    <p class="prazo">35 dias.</p>
+  </div>
+  <div class="cartao">
+    <h3>Sites já conferidos</h3>
+    <p>Só o nome do site e o resultado. Serve para não consultar o mesmo site várias vezes.</p>
+    <p class="prazo">De 1 a 24 horas (lista do Google); 30 dias (idade do site).</p>
+  </div>
+  <div class="cartao">
+    <h3>Sites com sinal forte de golpe</h3>
+    <p>O nome do site, o tipo do sinal achado pelo Cauto e o dia. Serve para avisar mais rápido sobre o mesmo site.</p>
+    <p class="prazo">90 dias.</p>
+  </div>
+  <div class="cartao">
+    <h3>Link encurtado</h3>
+    <p>O destino já limpo, guardado por um código que não deixa ler o link. Serve para não abrir o mesmo link várias vezes.</p>
+    <p class="prazo">24 horas.</p>
+  </div>
+  <div class="cartao">
+    <h3>"Este alerta está errado?"</h3>
+    <p>O nível, o tipo do alerta, quem decidiu (regras ou inteligência artificial), o resultado da conferência do link, o nome do site principal e a versão do app. Sem texto, remetente, link completo nem número da instalação. Serve para corrigir alertas errados.</p>
+    <p class="prazo">90 dias.</p>
+  </div>
+  <div class="cartao">
+    <h3>Atestado do Play Integrity já usado</h3>
+    <p>Só uma versão embaralhada dele (SHA-256). Serve para impedir que o mesmo atestado abra duas sessões.</p>
+    <p class="prazo">Cerca de 7 minutos.</p>
+  </div>
+  <div class="cartao">
+    <h3>Registro técnico do servidor</h3>
+    <p>Rota, resultado, motivo, níveis, tempos e versão do app. Sem texto, remetente, link, número da instalação nem endereço IP. Serve para encontrar e corrigir falhas.</p>
+    <p class="prazo">30 dias.</p>
+  </div>
+  <p>A exclusão automática pode levar até 2 dias a mais que o prazo de cada item.</p>
+  <p>Nenhum desses dados tem o texto das mensagens, o nome ou o número de quem mandou, nem o seu nome, e-mail ou telefone.</p>
+
+  <h2>6. O que fica guardado no seu celular</h2>
   <p>Tudo fica na área privada do app, que outros apps não conseguem ler. Esses dados são excluídos do backup na nuvem e da transferência para outro celular, e são apagados quando você desinstala o Cauto.</p>
   <div class="cartao">
     <h3>Histórico de alertas</h3>
@@ -149,33 +218,69 @@
     <p class="prazo">Guardado enquanto o app estiver instalado.</p>
   </div>
   <div class="cartao">
+    <h3>Consentimento</h3>
+    <p>Se você aceitou ou desligou a conferência com inteligência artificial. Serve para saber se o Cauto pode enviar.</p>
+    <p class="prazo">Guardado enquanto o app estiver instalado.</p>
+  </div>
+  <div class="cartao">
+    <h3>Assinatura</h3>
+    <p>Se está ativa, o comprovante da Google Play, a data da compra, se foi feita com o teste grátis e a data de vencimento. Serve para saber se o Cauto pode conferir e para os lembretes do teste.</p>
+    <p class="prazo">Guardado enquanto o app estiver instalado.</p>
+  </div>
+  <div class="cartao">
+    <h3>Sessão com o servidor</h3>
+    <p>Um passe temporário do servidor, a hora da última sessão aberta, se a última tentativa falhou e uma versão embaralhada do comprovante da assinatura. Serve para não pedir uma sessão nova a cada mensagem e para avisar se a conferência com a inteligência artificial parar.</p>
+    <p class="prazo">O passe vale até 12 horas e é substituído a cada sessão nova.</p>
+  </div>
+  <div class="cartao">
     <h3>Registro técnico</h3>
     <p>Uma lista curta de eventos do próprio Cauto, com data e hora: quando a proteção liga ou desliga, se cada alerta conseguiu aparecer, como estão os avisos do Cauto nas configurações, o nome do app de mensagens padrão, o modelo do celular e a versão do Android. Nunca guarda texto de mensagem, remetente nem links. Serve para ajudar a resolver problemas, e só sai do celular se você mesmo copiar e enviar.</p>
     <p class="prazo">Guarda os últimos 200 eventos.</p>
   </div>
 
-  <h2>5. Compartilhamento</h2>
-  <p>Nesta versão, o Cauto <strong>não envia, não vende e não compartilha</strong> nenhum dado com ninguém, nem com o desenvolvedor. Não há anúncios, ferramentas de análise, rastreamento nem relatórios automáticos de erro.</p>
+  <h2>7. Com quem os dados são compartilhados</h2>
+  <p>O Cauto <strong>não vende</strong> dados e não tem anúncios, ferramentas de análise, rastreamento nem relatórios automáticos de erro. Para funcionar, usa estes serviços, só com os dados descritos acima:</p>
+  <ul>
+    <li><strong>Amazon Web Services</strong> (servidor do Cauto, em São Paulo);</li>
+    <li><strong>Groq</strong> (inteligência artificial, nos Estados Unidos): o texto limpo das mensagens com sinal de risco;</li>
+    <li><strong>Google</strong>: Web Risk (endereço limpo dos links), Play Integrity (confirmação do app) e Google Play (assinatura e pagamento);</li>
+    <li><strong>SSLMate</strong> e <strong>Registro.br</strong>: só o nome do site dos links.</li>
+  </ul>
+  <p><strong>Pagamento:</strong> a assinatura é cobrada pela Google Play. O Cauto não recebe nem guarda o número do seu cartão nem os seus dados de pagamento. A cobrança segue a política de privacidade do Google. A biblioteca de cobrança da Google Play, que o app usa para a assinatura, pode enviar ao Google informações sobre as compras e sobre o funcionamento dela, conforme a política de privacidade do Google.</p>
+  <p><strong>Transferência para fora do Brasil:</strong> a análise pela inteligência artificial é feita em servidores nos Estados Unidos (Groq), e alguns serviços do Google também podem ficar fora do Brasil. Os dados vão limpos antes do envio, como explicado na seção 4, e a transferência é feita com o seu consentimento na tela "Conferência com inteligência artificial".</p>
 
-  <h2>6. Notificações e tela bloqueada</h2>
+  <h2>8. Notificações e tela bloqueada</h2>
   <p>Com o celular bloqueado, o alerta do Cauto mostra apenas "O Cauto encontrou uma mensagem suspeita", sem remetente nem texto. Os detalhes só aparecem com o celular desbloqueado.</p>
 
-  <h2>7. Permissões que o app usa</h2>
+  <h2>9. Permissões que o app usa</h2>
+  <p>Além do <strong>acesso às notificações</strong>, que você liga nas configurações do Android (ler os avisos do app de mensagens de texto, como descrito acima), o Cauto declara estas 8 permissões:</p>
   <ul>
-    <li><strong>Acesso às notificações:</strong> ler os avisos do app de mensagens de texto, como descrito acima.</li>
-    <li><strong>Mostrar notificações:</strong> avisar você sobre mensagens suspeitas e sobre a proteção.</li>
+    <li><strong>Internet:</strong> enviar ao servidor do Cauto as mensagens limpas com sinal de risco e conferir a assinatura.</li>
+    <li><strong>Ver se há conexão com a internet:</strong> só saber se o celular está conectado, antes de tentar.</li>
+    <li><strong>Mostrar notificações:</strong> avisar você sobre mensagens suspeitas, sobre a proteção e sobre a assinatura.</li>
     <li><strong>Iniciar com o celular:</strong> manter a checagem da proteção funcionando depois que o celular reinicia.</li>
-    <li><strong>Internet:</strong> declarada para uma futura análise extra, mas <strong>não é usada nesta versão</strong>.</li>
+    <li><strong>Manter o celular acordado por instantes:</strong> terminar a conferência de uma mensagem sem o celular "dormir" no meio (poucos segundos).</li>
+    <li><strong>Cobrança da Google Play:</strong> assinar o Cauto pela Play.</li>
+    <li><strong>Tarefa em segundo plano:</strong> usada pelo sistema do Android que agenda a checagem da proteção.</li>
+    <li><strong>Permissão interna do Cauto:</strong> impede que outros apps mandem avisos internos para o Cauto.</li>
   </ul>
+  <p>O Cauto não pede permissão para ler, enviar ou apagar SMS, nem para acessar contatos, localização, fotos ou arquivos.</p>
 
-  <h2>8. Seus direitos</h2>
-  <p>Como os dados ficam só no seu celular, você tem controle total sobre eles. Para apagar o histórico de alertas, toque em "Apagar histórico de alertas" na tela inicial do Cauto. Para apagar tudo, basta limpar os dados do Cauto nas configurações do Android ou desinstalar o app. Para retirar o acesso às notificações, desligue a chave do Cauto em Configurações → Notificações → Acesso às notificações (o caminho pode variar conforme o celular). Esta política segue a Lei Geral de Proteção de Dados (Lei nº 13.709/2018). Se tiver dúvidas ou quiser exercer algum direito, fale com a gente pelo e-mail <a href="mailto:cautoapp@gmail.com">cautoapp@gmail.com</a>.</p>
+  <h2>10. Seus direitos</h2>
+  <p>Você pode, a qualquer momento:</p>
+  <ul>
+    <li>desligar a conferência com inteligência artificial na tela inicial do Cauto ("Desligar a conferência com inteligência artificial"). O Cauto para de conferir e nada mais é enviado;</li>
+    <li>cancelar a assinatura pela Google Play ("Gerenciar assinatura", na tela inicial do Cauto);</li>
+    <li>apagar o histórico de alertas ("Apagar histórico de alertas"), limpar os dados do Cauto nas configurações do Android ou desinstalar o app;</li>
+    <li>retirar o acesso às notificações nas configurações do Android, em Configurações → Notificações → Acesso às notificações (o caminho pode variar conforme o celular).</li>
+  </ul>
+  <p>O servidor não guarda nada que diga quem você é: não tem seu nome, e-mail, telefone nem o texto das suas mensagens. Os dados da seção 5 se apagam sozinhos nos prazos indicados. Esta política segue a Lei Geral de Proteção de Dados (Lei nº 13.709/2018). Para dúvidas ou para exercer algum direito, escreva para <a href="mailto:cautoapp@gmail.com">cautoapp@gmail.com</a>.</p>
 
-  <h2>9. Crianças</h2>
-  <p>O Cauto não é direcionado a crianças.</p>
+  <h2>11. Crianças</h2>
+  <p>O Cauto não é direcionado a crianças nem a menores de 18 anos.</p>
 
-  <h2>10. Mudanças nesta política</h2>
-  <p>No futuro, o Cauto pode oferecer uma análise extra em servidor para assinantes. Se isso acontecer, esta política será atualizada <strong>antes</strong>, explicando exatamente o que é enviado e com que proteção, e o app avisará você. Nada será enviado sem esse aviso. A data no topo desta página mostra a versão em vigor.</p>
+  <h2>12. Mudanças nesta política</h2>
+  <p>Se o Cauto passar a enviar ou guardar algum dado que não está nesta política, ela será atualizada <strong>antes</strong>, e o app avisará você. A data no topo desta página mostra a versão em vigor.</p>
 </main>
 
 <footer>
