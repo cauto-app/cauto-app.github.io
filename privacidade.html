@@ -104,7 +104,7 @@
 
 <main>
   <h1>Política de Privacidade</h1>
-  <p class="vigencia">Atualizada em 26 de novembro de 2026 · versão 0.2</p>
+  <p class="vigencia">Atualizada em 4 de dezembro de 2026 · versão 0.3</p>
 
   <div class="resumo">
     <p><strong>Em resumo:</strong> o Cauto confere no seu celular as mensagens de texto que chegam. As que têm algum sinal de risco são enviadas ao servidor do Cauto <strong>depois de limpas</strong>: sem quem mandou, sem números de telefone, CPF, cartão, códigos e e-mails. Lá, uma inteligência artificial em servidores nos Estados Unidos ajuda a avaliar a mensagem, e os links são conferidos em listas de sites perigosos. <strong>O texto da mensagem não fica guardado.</strong> Códigos de verificação nunca saem do celular. Não usamos anúncios nem ferramentas de rastreamento.</p>
@@ -148,7 +148,8 @@
   <ul>
     <li>um número sorteado pelo app quando ele é instalado (não é o número do seu celular nem nada que identifique você). O servidor guarda só uma versão embaralhada dele (código HMAC);</li>
     <li>o comprovante da assinatura que a Google Play entrega ao app. O servidor guarda só uma versão embaralhada dele (SHA-256), para saber se a assinatura está ativa e em qual celular ela está em uso;</li>
-    <li>a confirmação do Google de que o app veio da Play e roda num Android original (Play Integrity).</li>
+    <li>a confirmação do Google de que o app veio da Play e roda num Android original (Play Integrity);</li>
+    <li>só no acesso para avaliação do app, usado pela equipe que avalia o Cauto na Google Play: o código digitado. O servidor confere o código e não guarda o que foi digitado. Nesse acesso não há assinatura nem a confirmação do Google.</li>
   </ul>
 
   <h2>5. O que fica guardado no servidor e por quanto tempo</h2>
@@ -161,6 +162,11 @@
     <h3>Contadores de uso</h3>
     <p>O número embaralhado da instalação e a quantidade de conferências por dia e por mês. Serve para os limites de uso justo.</p>
     <p class="prazo">35 dias.</p>
+  </div>
+  <div class="cartao">
+    <h3>Acesso para avaliação do app</h3>
+    <p>O número embaralhado da instalação, uma marca embaralhada do código aceito e até quando vale. Serve para saber se o celular foi liberado.</p>
+    <p class="prazo">Até 35 dias.</p>
   </div>
   <div class="cartao">
     <h3>Sites já conferidos</h3>
@@ -214,7 +220,7 @@
   </div>
   <div class="cartao">
     <h3>Funcionamento do app</h3>
-    <p>Quantas mensagens foram conferidas no dia, etapas do primeiro uso e estado da proteção. Nenhum deles tem texto de mensagem.</p>
+    <p>Quantas mensagens foram conferidas no dia, quantas foram conferidas e quantas geraram aviso no período grátis, etapas do primeiro uso e estado da proteção. Nenhum deles tem texto de mensagem.</p>
     <p class="prazo">Guardado enquanto o app estiver instalado.</p>
   </div>
   <div class="cartao">
@@ -224,13 +230,18 @@
   </div>
   <div class="cartao">
     <h3>Assinatura</h3>
-    <p>Se está ativa, o comprovante da Google Play, a data da compra, se foi feita com o teste grátis e a data de vencimento. Serve para saber se o Cauto pode conferir e para os lembretes do teste.</p>
+    <p>Se está ativa, o comprovante da Google Play, a data da compra, se está no período grátis e a data de vencimento. Serve para saber se o Cauto pode conferir e para os lembretes do período grátis.</p>
+    <p class="prazo">Guardado enquanto o app estiver instalado.</p>
+  </div>
+  <div class="cartao">
+    <h3>Acesso para avaliação do app</h3>
+    <p>Só a data em que termina. Serve para saber se o Cauto pode conferir.</p>
     <p class="prazo">Guardado enquanto o app estiver instalado.</p>
   </div>
   <div class="cartao">
     <h3>Sessão com o servidor</h3>
-    <p>Um passe temporário do servidor, a hora da última sessão aberta, se a última tentativa falhou e uma versão embaralhada do comprovante da assinatura. Serve para não pedir uma sessão nova a cada mensagem e para avisar se a conferência com a inteligência artificial parar.</p>
-    <p class="prazo">O passe vale até 12 horas e é substituído a cada sessão nova.</p>
+    <p>O número sorteado da instalação, um passe temporário do servidor, a hora da última sessão aberta, se a última tentativa falhou e uma versão embaralhada do comprovante da assinatura. Serve para não pedir uma sessão nova a cada mensagem e para avisar se a conferência com a inteligência artificial parar.</p>
+    <p class="prazo">O número fica guardado enquanto o app estiver instalado. O passe vale até 12 horas e é substituído a cada sessão nova.</p>
   </div>
   <div class="cartao">
     <h3>Registro técnico</h3>
@@ -255,7 +266,7 @@
   <h2>9. Permissões que o app usa</h2>
   <p>Além do <strong>acesso às notificações</strong>, que você liga nas configurações do Android (ler os avisos do app de mensagens de texto, como descrito acima), o Cauto declara estas 8 permissões:</p>
   <ul>
-    <li><strong>Internet:</strong> enviar ao servidor do Cauto as mensagens limpas com sinal de risco e conferir a assinatura.</li>
+    <li><strong>Internet:</strong> enviar ao servidor do Cauto as mensagens limpas com sinal de risco e conferir a assinatura ou o código do acesso para avaliação.</li>
     <li><strong>Ver se há conexão com a internet:</strong> só saber se o celular está conectado, antes de tentar.</li>
     <li><strong>Mostrar notificações:</strong> avisar você sobre mensagens suspeitas, sobre a proteção e sobre a assinatura.</li>
     <li><strong>Iniciar com o celular:</strong> manter a checagem da proteção funcionando depois que o celular reinicia.</li>
